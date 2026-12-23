@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: smart-college-management-system
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: node server/index.mjs
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 24.16.0
+      - key: HOST
+        value: 0.0.0.0
+      - key: TOKEN_SECRET
+        generateValue: true
+      - key: SQLITE_DB_PATH
+        value: ./data/college.db

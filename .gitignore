@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env
+.env.local
+data/*.db
+data/*.db-wal
+data/*.db-shm
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+.firebase/
+*.log
+*.tsbuildinfo

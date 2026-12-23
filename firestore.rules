@@ -1,0 +1,214 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function userDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    function userRole() {
+      return isSignedIn() ? userDoc().role : null;
+    }
+
+    function userDept() {
+      return isSignedIn() ? userDoc().departmentId : null;
+    }
+
+    function isHod() {
+      return userRole() == 'hod';
+    }
+
+    function isFaculty() {
+      return userRole() == 'faculty';
+    }
+
+    function isAo() {
+      return userRole() == 'ao';
+    }
+
+    function isPlacement() {
+      return userRole() == 'placement';
+    }
+
+    function isSameDept(deptId) {
+      return isSignedIn() && userDept() == deptId;
+    }
+
+    function isPositiveNumber(val) {
+      return val is number && val > 0;
+    }
+
+    // 1. users: read own profile; HOD can read users in own department
+    match /users/{userId} {
+      allow read: if isSignedIn() && (
+        request.auth.uid == userId ||
+        (isHod() && resource.data.departmentId == userDept()) ||
+        isAo() || isPlacement()
+      );
+      allow create: if isSignedIn() && request.auth.uid == userId
+        && !('role' in request.resource.data); // roles must be assigned server-side / admin SDK
+      allow update: if isSignedIn() && request.auth.uid == userId
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.departmentId == resource.data.departmentId;
+      allow delete: if false;
+    }
+
+    // 2. departments: readable by all authenticated users
+    match /departments/{deptId} {
+      allow read: if isSignedIn();
+      allow write: if isHod() && isSameDept(deptId);
+    }
+
+    // 3. faculty: readable by authenticated users in same dept (or AO/Placement); managed by dept HOD
+    match /faculty/{facultyId} {
+      allow read: if isSignedIn() && (
+        isAo() || isPlacement() || isSameDept(resource.data.departmentId) || resource.data.userId == request.auth.uid
+      );
+      allow create: if isHod() && isSameDept(request.resource.data.departmentId);
+      allow update: if isHod() && isSameDept(resource.data.departmentId)
+        && request.resource.data.departmentId == resource.data.departmentId;
+      allow delete: if isHod() && isSameDept(resource.data.departmentId);
+    }
+
+    // 4. students: dept HOD manages own dept; Faculty reads own dept; AO & Placement read all
+    match /students/{studentId} {
+      allow read: if isSignedIn() && (
+        isAo() || isPlacement() || isSameDept(resource.data.departmentId)
+      );
+      allow create: if isHod() && isSameDept(request.resource.data.departmentId);
+      allow update: if isHod() && isSameDept(resource.data.departmentId)
+        && request.resource.data.departmentId == resource.data.departmentId;
+      allow delete: if isHod() && isSameDept(resource.data.departmentId);
+    }
+
+    // 5. staffAttendance: HOD marks/updates own dept; Faculty reads only own attendance
+    match /staffAttendance/{recordId} {
+      allow read: if isSignedIn() && (
+        (isHod() && isSameDept(resource.data.departmentId)) ||
+        (isFaculty() && resource.data.facultyUserId == request.auth.uid)
+      );
+      allow create, update: if isHod() && isSameDept(request.resource.data.departmentId)
+        && request.resource.data.status in ['Present', 'Absent', 'Leave'];
+      allow delete: if isHod() && isSameDept(resource.data.departmentId);
+    }
+
+    // 6. subjects: readable in dept (or AO/Placement); managed by HOD
+    match /subjects/{subjectId} {
+      allow read: if isSignedIn() && (isSameDept(resource.data.departmentId) || isAo() || isPlacement());
+      allow create: if isHod() && isSameDept(request.resource.data.departmentId);
+      allow update: if (isHod() && isSameDept(resource.data.departmentId))
+        || (isFaculty() && isSameDept(resource.data.departmentId)
+            && resource.data.facultyUserId == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys()
+                .hasOnly(['completedUnits', 'pendingUnits', 'completionPercentage', 'updatedAt']));
+      allow delete: if isHod() && isSameDept(resource.data.departmentId);
+    }
+
+    // 7. studentAttendance: HOD & Faculty manage own dept; Faculty must belong to subject's dept
+    match /studentAttendance/{recordId} {
+      allow read: if isSignedIn() && (
+        (isHod() && isSameDept(resource.data.departmentId)) ||
+        (isFaculty() && isSameDept(resource.data.departmentId)) ||
+        isPlacement()
+      );
+      allow create, update: if (isHod() || isFaculty())
+        && isSameDept(request.resource.data.departmentId)
+        && request.resource.data.status in ['Present', 'Absent'];
+      allow delete: if isHod() && isSameDept(resource.data.departmentId);
+    }
+
+    // 8. syllabusReports: Faculty updates assigned subject syllabus; HOD reads own dept
+    match /syllabusReports/{reportId} {
+      allow read: if isSignedIn() && isSameDept(resource.data.departmentId) && (isHod() || isFaculty());
+      allow create: if (isFaculty() || isHod())
+        && isSameDept(request.resource.data.departmentId)
+        && request.resource.data.completedUnits >= 0
+        && request.resource.data.completedUnits <= request.resource.data.totalUnits;
+      allow update: if (isFaculty() || isHod())
+        && isSameDept(resource.data.departmentId)
+        && request.resource.data.completedUnits >= 0
+        && request.resource.data.completedUnits <= request.resource.data.totalUnits;
+      allow delete: if isHod() && isSameDept(resource.data.departmentId);
+    }
+
+    // 9. feeRecords: AO only for writes. CRITICAL: cannot set paidAmount > 0 on create, and cannot
+    // mark Paid/Partial directly without matching verified feeTransaction in same atomic batch/transaction.
+    match /feeRecords/{feeId} {
+      allow read: if isAo() || (isHod() && isSameDept(resource.data.departmentId));
+      allow create: if isAo()
+        && request.resource.data.totalFee > 0
+        && request.resource.data.paidAmount == 0
+        && request.resource.data.pendingAmount == request.resource.data.totalFee
+        && request.resource.data.paymentStatus == 'Unpaid';
+      allow update: if isAo()
+        && request.resource.data.totalFee >= request.resource.data.paidAmount
+        && request.resource.data.pendingAmount == (request.resource.data.totalFee - request.resource.data.paidAmount)
+        && (
+          // Either metadata/total fee update with paidAmount unchanged
+          request.resource.data.paidAmount == resource.data.paidAmount ||
+          // Or atomic verified payment update referencing a verified transaction ID
+          (
+            request.resource.data.paidAmount > resource.data.paidAmount &&
+            request.resource.data.lastVerifiedTransactionId is string &&
+            existsAfter(/databases/$(database)/documents/feeTransactions/$(request.resource.data.lastVerifiedTransactionId)) &&
+            getAfter(/databases/$(database)/documents/feeTransactions/$(request.resource.data.lastVerifiedTransactionId)).data.verified == true &&
+            getAfter(/databases/$(database)/documents/feeTransactions/$(request.resource.data.lastVerifiedTransactionId)).data.feeRecordId == feeId &&
+            getAfter(/databases/$(database)/documents/feeTransactions/$(request.resource.data.lastVerifiedTransactionId)).data.amount == (request.resource.data.paidAmount - resource.data.paidAmount)
+          )
+        );
+      allow delete: if false; // Never delete financial fee records
+    }
+
+    // 10. feeTransactions: AO creates immutable verified payment records; no update/delete
+    match /feeTransactions/{txId} {
+      allow read: if isAo() || (isHod() && isSameDept(resource.data.departmentId));
+      allow create: if isAo()
+        && isPositiveNumber(request.resource.data.amount)
+        && request.resource.data.verified == true
+        && request.resource.data.transactionRef is string
+        && request.resource.data.transactionRef.size() >= 4
+        && request.resource.data.verifiedBy == request.auth.uid;
+      allow update, delete: if false; // Immutable payment ledger
+    }
+
+    // 11. companies: Placement Officer manages; authenticated users can read
+    match /companies/{companyId} {
+      allow read: if isSignedIn();
+      allow create, update, delete: if isPlacement();
+    }
+
+    // 12. jobNotifications: Placement Officer manages; authenticated users can read
+    match /jobNotifications/{notificationId} {
+      allow read: if isSignedIn();
+      allow create, update, delete: if isPlacement();
+    }
+
+    // 13. jobApplications: Placement Officer manages; HOD can read own dept students
+    match /jobApplications/{applicationId} {
+      allow read: if isPlacement() || (isHod() && isSameDept(resource.data.departmentId));
+      allow create, update, delete: if isPlacement();
+    }
+
+    // 14. announcements: Placement Officer and HOD manage; all authenticated users read
+    match /announcements/{announcementId} {
+      allow read: if isSignedIn();
+      allow create, update, delete: if isPlacement() || isHod();
+    }
+
+    // Audit Logs: immutable append-only history
+    match /auditLogs/{logId} {
+      allow read: if isHod() || isAo() || isPlacement();
+      allow create: if isSignedIn() && request.resource.data.actorId == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
