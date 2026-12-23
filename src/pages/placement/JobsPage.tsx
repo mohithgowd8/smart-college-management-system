@@ -207,7 +207,7 @@ export const JobsPage: React.FC = () => {
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-semibold text-blue-600 uppercase tracking-wide">{j.companyName}</span>
+                        <span className="text-xs font-semibold text-[#16866A] uppercase tracking-wide">{j.companyName}</span>
                         <Badge variant={statusBadgeVariant(j.status)}>{j.status}</Badge>
                       </div>
                       <h3 className="text-base font-bold text-slate-900 mt-1">{j.jobRole}</h3>
@@ -252,7 +252,7 @@ export const JobsPage: React.FC = () => {
                   <tr key={c.id} className="hover:bg-slate-50">
                     <td className="px-5 py-3">
                       <p className="font-semibold text-slate-900">{c.name}</p>
-                      {c.website && <a href={c.website} target="_blank" rel="noreferrer" className="text-xs text-blue-600 hover:underline">{c.website}</a>}
+                      {c.website && <a href={c.website} target="_blank" rel="noreferrer" className="text-xs text-[#16866A] hover:underline">{c.website}</a>}
                     </td>
                     <td className="px-5 py-3"><Badge variant="blue">{c.industry}</Badge></td>
                     <td className="px-5 py-3 text-xs">
@@ -261,7 +261,7 @@ export const JobsPage: React.FC = () => {
                     </td>
                     <td className="px-5 py-3 text-xs text-slate-600">{c.location}</td>
                     <td className="px-5 py-3 text-right">
-                      <button onClick={() => openEditCompany(c)} className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-blue-600 cursor-pointer"><Pencil className="h-4 w-4" /></button>
+                      <button onClick={() => openEditCompany(c)} className="p-1.5 rounded-lg text-[#7B8490] hover:bg-[#E5F4EF] hover:text-[#16866A] transition-colors cursor-pointer"><Pencil className="h-4 w-4" /></button>
                       <button onClick={() => setDeleteInfo({ type: 'company', id: c.id, label: c.name })} className="p-1.5 rounded-lg text-slate-500 hover:bg-rose-50 hover:text-rose-600 cursor-pointer"><Trash2 className="h-4 w-4" /></button>
                     </td>
                   </tr>
@@ -318,7 +318,7 @@ export const JobsPage: React.FC = () => {
             <div className="flex flex-wrap gap-2">
               {departments.map((d) => (
                 <label key={d.id} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium cursor-pointer">
-                  <input type="checkbox" checked={jobForm.eligibleDepartments.includes(d.id)} onChange={() => toggleDept(d.id)} className="accent-blue-600" />
+                  <input type="checkbox" checked={jobForm.eligibleDepartments.includes(d.id)} onChange={() => toggleDept(d.id)} className="accent-[#16866A]" />
                   {d.code} — {d.name}
                 </label>
               ))}

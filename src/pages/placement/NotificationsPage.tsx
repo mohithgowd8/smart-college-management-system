@@ -171,7 +171,7 @@ export const NotificationsPage: React.FC = () => {
                   <Button size="sm" variant="secondary" onClick={() => togglePublish(a)}>
                     {a.published ? 'Unpublish' : 'Publish'}
                   </Button>
-                  <button onClick={() => openEdit(a)} className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-blue-600 cursor-pointer" aria-label="Edit notification">
+                  <button onClick={() => openEdit(a)} className="p-1.5 rounded-lg text-[#7B8490] hover:bg-[#E5F4EF] hover:text-[#16866A] transition-colors cursor-pointer" aria-label="Edit notification">
                     <Pencil className="h-4 w-4" />
                   </button>
                   <button onClick={() => setDeleteTarget(a)} className="p-1.5 rounded-lg text-slate-500 hover:bg-rose-50 hover:text-rose-600 cursor-pointer" aria-label="Delete notification">
@@ -208,14 +208,14 @@ export const NotificationsPage: React.FC = () => {
             <div className="flex flex-wrap gap-2">
               {(['hod', 'faculty', 'ao', 'placement'] as UserRole[]).map((role) => (
                 <label key={role} className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs font-medium cursor-pointer">
-                  <input type="checkbox" checked={form.targetRoles.includes(role)} onChange={() => toggleRole(role)} className="accent-blue-600" />
+                  <input type="checkbox" checked={form.targetRoles.includes(role)} onChange={() => toggleRole(role)} className="accent-[#16866A]" />
                   {role.toUpperCase()}
                 </label>
               ))}
             </div>
           </div>
           <label className="flex items-center gap-2 text-xs font-medium text-slate-700 cursor-pointer">
-            <input type="checkbox" checked={form.published} onChange={(e) => setForm({ ...form, published: e.target.checked })} className="accent-blue-600" />
+            <input type="checkbox" checked={form.published} onChange={(e) => setForm({ ...form, published: e.target.checked })} className="accent-[#16866A]" />
             Publish immediately
           </label>
           <div className="flex justify-end gap-2 pt-2">

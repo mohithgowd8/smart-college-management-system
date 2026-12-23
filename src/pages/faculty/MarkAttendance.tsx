@@ -155,7 +155,7 @@ export const MarkAttendance: React.FC = () => {
                     const status = marks[st.id] || 'Present';
                     return (
                       <tr key={st.id} className="hover:bg-slate-50">
-                        <td className="px-5 py-3 font-mono text-xs font-semibold text-[#0f2140]">{st.rollNumber}</td>
+                        <td className="px-5 py-3 font-mono text-xs font-semibold text-[#20252B]">{st.rollNumber}</td>
                         <td className="px-5 py-3 font-medium text-slate-900">{st.name}</td>
                         <td className="px-5 py-3 text-xs text-slate-500">Section {st.section}</td>
                         <td className="px-5 py-3 text-right">
@@ -164,9 +164,9 @@ export const MarkAttendance: React.FC = () => {
                               const active = status === s;
                               const cls = active
                                 ? s === 'Present'
-                                  ? 'bg-emerald-600 text-white border-emerald-600'
-                                  : 'bg-rose-600 text-white border-rose-600'
-                                : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-50';
+                                  ? 'bg-[#16866A] text-white border-[#16866A]'
+                                  : 'bg-[#DC2626] text-white border-[#DC2626]'
+                                : 'bg-white text-[#525A65] border-[#E7E9ED] hover:bg-[#F7F8FA]';
                               return (
                                 <button
                                   key={s}
@@ -230,7 +230,7 @@ export const MarkAttendance: React.FC = () => {
                 {history.slice(0, 50).map((r) => (
                   <tr key={r.id} className="hover:bg-slate-50">
                     <td className="px-5 py-2.5 text-xs text-slate-600">{formatDate(r.date)}</td>
-                    <td className="px-5 py-2.5 font-mono text-xs font-semibold text-[#0f2140]">{r.rollNumber}</td>
+                    <td className="px-5 py-2.5 font-mono text-xs font-semibold text-[#20252B]">{r.rollNumber}</td>
                     <td className="px-5 py-2.5 text-slate-800">{r.studentName}</td>
                     <td className="px-5 py-2.5"><Badge variant={statusBadgeVariant(r.status)}>{r.status}</Badge></td>
                   </tr>

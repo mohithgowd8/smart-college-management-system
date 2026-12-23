@@ -67,14 +67,14 @@ export const PlacementOverview: React.FC = () => {
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data.byCompany} margin={{ top: 10, right: 16, left: -12, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="companyName" tick={{ fontSize: 12, fill: '#475569' }} />
-                  <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: '#475569' }} />
-                  <Tooltip />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E7E9ED" />
+                  <XAxis dataKey="companyName" tick={{ fontSize: 12, fill: '#7B8490' }} />
+                  <YAxis allowDecimals={false} tick={{ fontSize: 12, fill: '#7B8490' }} />
+                  <Tooltip contentStyle={{ borderRadius: 10, borderColor: '#E7E9ED', fontSize: 12 }} />
                   <Legend wrapperStyle={{ fontSize: 12 }} />
-                  <Bar dataKey="registered" name="Registered" fill="#0f2140" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="shortlisted" name="Shortlisted" fill="#2563eb" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="selected" name="Selected" fill="#10b981" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="registered" name="Registered" fill="#20252B" radius={[5, 5, 0, 0]} />
+                  <Bar dataKey="shortlisted" name="Shortlisted" fill="#64748B" radius={[5, 5, 0, 0]} />
+                  <Bar dataKey="selected" name="Selected" fill="#16866A" radius={[5, 5, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             )}
@@ -86,11 +86,11 @@ export const PlacementOverview: React.FC = () => {
           <div className="p-4 h-72">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={funnel} layout="vertical" margin={{ top: 10, right: 24, left: 20, bottom: 0 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                <XAxis type="number" allowDecimals={false} tick={{ fontSize: 12, fill: '#475569' }} />
-                <YAxis type="category" dataKey="stage" width={105} tick={{ fontSize: 12, fill: '#475569' }} />
-                <Tooltip />
-                <Bar dataKey="count" name="Students" fill="#2563eb" radius={[0, 4, 4, 0]} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E7E9ED" />
+                <XAxis type="number" allowDecimals={false} tick={{ fontSize: 12, fill: '#7B8490' }} />
+                <YAxis type="category" dataKey="stage" width={105} tick={{ fontSize: 12, fill: '#7B8490' }} />
+                <Tooltip contentStyle={{ borderRadius: 10, borderColor: '#E7E9ED', fontSize: 12 }} />
+                <Bar dataKey="count" name="Students" fill="#16866A" radius={[0, 5, 5, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

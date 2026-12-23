@@ -127,7 +127,7 @@ export const StaffManagement: React.FC = () => {
   };
 
   const columns: ColumnDef<Faculty>[] = [
-    { key: 'staffId', label: 'Staff ID', sortable: true, render: (r) => <span className="font-mono text-xs font-semibold text-[#0f2140]">{r.staffId}</span> },
+    { key: 'staffId', label: 'Staff ID', sortable: true, render: (r) => <span className="font-mono text-xs font-semibold text-[#20252B]">{r.staffId}</span> },
     {
       key: 'name', label: 'Faculty Member', sortable: true,
       render: (r) => (
@@ -162,7 +162,7 @@ export const StaffManagement: React.FC = () => {
       key: 'actions', label: 'Actions', className: 'text-right',
       render: (r) => (
         <div className="flex items-center justify-end gap-1">
-          <button onClick={() => openEdit(r)} className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-blue-600 cursor-pointer" aria-label={`Edit ${r.name}`}>
+          <button onClick={() => openEdit(r)} className="p-1.5 rounded-lg text-[#7B8490] hover:bg-[#E5F4EF] hover:text-[#16866A] transition-colors cursor-pointer" aria-label={`Edit ${r.name}`}>
             <Pencil className="h-4 w-4" />
           </button>
           <button onClick={() => setDeleteTarget(r)} className="p-1.5 rounded-lg text-slate-500 hover:bg-rose-50 hover:text-rose-600 cursor-pointer" aria-label={`Delete ${r.name}`}>

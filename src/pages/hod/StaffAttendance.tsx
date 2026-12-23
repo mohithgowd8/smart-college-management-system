@@ -172,7 +172,7 @@ export const StaffAttendance: React.FC = () => {
                     const entry = draft[f.id] || { status: 'Present' as const, remarks: '' };
                     return (
                       <tr key={f.id} className="hover:bg-slate-50/70">
-                        <td className="px-5 py-3 font-mono text-xs font-semibold text-[#0f2140]">{f.staffId}</td>
+                        <td className="px-5 py-3 font-mono text-xs font-semibold text-[#20252B]">{f.staffId}</td>
                         <td className="px-5 py-3">
                           <p className="font-medium text-slate-900">{f.name}</p>
                           <p className="text-xs text-slate-500">{f.designation}</p>
@@ -183,11 +183,11 @@ export const StaffAttendance: React.FC = () => {
                               const active = entry.status === s;
                               const cls = active
                                 ? s === 'Present'
-                                  ? 'bg-emerald-600 text-white border-emerald-600'
+                                  ? 'bg-[#16866A] text-white border-[#16866A]'
                                   : s === 'Absent'
-                                    ? 'bg-rose-600 text-white border-rose-600'
-                                    : 'bg-amber-500 text-white border-amber-500'
-                                : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-50';
+                                    ? 'bg-[#DC2626] text-white border-[#DC2626]'
+                                    : 'bg-[#D97706] text-white border-[#D97706]'
+                                : 'bg-white text-[#525A65] border-[#E7E9ED] hover:bg-[#F7F8FA]';
                               return (
                                 <button
                                   key={s}
@@ -208,7 +208,7 @@ export const StaffAttendance: React.FC = () => {
                             placeholder="Optional note..."
                             value={entry.remarks}
                             onChange={(e) => setDraft((prev) => ({ ...prev, [f.id]: { ...entry, remarks: e.target.value } }))}
-                            className="w-full max-w-xs rounded-md border border-slate-200 px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500/30"
+                            className="w-full max-w-xs rounded-lg border border-[#E7E9ED] px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#16866A]/20 focus:border-[#16866A]"
                           />
                         </td>
                       </tr>
@@ -238,7 +238,7 @@ export const StaffAttendance: React.FC = () => {
               <tbody className="divide-y divide-slate-100 text-sm">
                 {monthlySummary.map((r) => (
                   <tr key={r.id} className="hover:bg-slate-50">
-                    <td className="px-5 py-3 font-mono text-xs font-semibold text-[#0f2140]">{r.staffId}</td>
+                    <td className="px-5 py-3 font-mono text-xs font-semibold text-[#20252B]">{r.staffId}</td>
                     <td className="px-5 py-3">
                       <p className="font-medium text-slate-900">{r.name}</p>
                       <p className="text-xs text-slate-500">{r.designation}</p>

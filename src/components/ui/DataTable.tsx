@@ -79,16 +79,16 @@ export function DataTable<T extends { id: string }>({
   return (
     <div>
       {(searchKeys?.length || toolbarExtra) && (
-        <div className="px-4 sm:px-5 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        <div className="px-4 sm:px-5 py-3.5 border-b border-[#E7E9ED] bg-[#FAFBFD] flex flex-wrap items-center justify-between gap-3">
           {searchKeys?.length ? (
             <div className="relative w-full sm:w-72">
-              <Search className="h-4 w-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="h-4 w-4 text-[#7B8490] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="search"
                 value={search}
                 onChange={(e) => { setSearch(e.target.value); setPage(1); }}
                 placeholder={searchPlaceholder}
-                className="w-full rounded-lg border border-slate-300 bg-slate-50/70 pl-9 pr-3 py-1.5 text-sm text-slate-900 placeholder:text-slate-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500"
+                className="w-full rounded-lg border border-[#E7E9ED] bg-white pl-9 pr-3 py-2 text-sm text-[#252A31] placeholder:text-[#9AA2AC] focus:outline-none focus:ring-2 focus:ring-[#16866A]/20 focus:border-[#16866A] transition-colors"
               />
             </div>
           ) : <div />}
@@ -102,23 +102,23 @@ export function DataTable<T extends { id: string }>({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-50/80 border-b border-slate-200">
+              <tr className="bg-[#F7F8FA] border-b border-[#E7E9ED]">
                 {columns.map((col) => (
                   <th
                     key={col.key}
-                    className={`px-4 py-3 text-[11px] font-semibold text-slate-500 uppercase tracking-wider whitespace-nowrap ${col.className || ''}`}
+                    className={`px-4 sm:px-5 py-3 text-[11px] font-semibold text-[#7B8490] uppercase tracking-[0.05em] whitespace-nowrap ${col.className || ''}`}
                   >
                     {col.sortable ? (
                       <button
                         type="button"
                         onClick={() => toggleSort(col.key)}
-                        className="inline-flex items-center gap-1 hover:text-slate-800 cursor-pointer"
+                        className="inline-flex items-center gap-1 hover:text-[#252A31] transition-colors cursor-pointer"
                       >
                         {col.label}
                         {sortKey === col.key ? (
-                          sortDir === 'asc' ? <ArrowUp className="h-3 w-3" /> : <ArrowDown className="h-3 w-3" />
+                          sortDir === 'asc' ? <ArrowUp className="h-3 w-3 text-[#16866A]" /> : <ArrowDown className="h-3 w-3 text-[#16866A]" />
                         ) : (
-                          <ArrowUpDown className="h-3 w-3 opacity-50" />
+                          <ArrowUpDown className="h-3 w-3 opacity-45" />
                         )}
                       </button>
                     ) : col.label}
@@ -126,11 +126,11 @@ export function DataTable<T extends { id: string }>({
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#EEF0F3]">
               {paginated.map((row) => (
-                <tr key={row.id} className="hover:bg-slate-50/70 transition-colors">
+                <tr key={row.id} className="hover:bg-[#F7F8FA]/80 transition-colors">
                   {columns.map((col) => (
-                    <td key={col.key} className={`px-4 py-3 text-sm text-slate-700 align-middle ${col.className || ''}`}>
+                    <td key={col.key} className={`px-4 sm:px-5 py-3.5 text-sm text-[#252A31] align-middle ${col.className || ''}`}>
                       {col.render(row)}
                     </td>
                   ))}
@@ -142,30 +142,30 @@ export function DataTable<T extends { id: string }>({
       )}
 
       {filtered.length > 0 && (
-        <div className="px-4 sm:px-5 py-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-500">
+        <div className="px-4 sm:px-5 py-3 border-t border-[#E7E9ED] flex flex-wrap items-center justify-between gap-2 text-xs text-[#7B8490]">
           <span>
-            Showing <strong className="text-slate-700">{(currentPage - 1) * pageSize + 1}</strong>–
-            <strong className="text-slate-700">{Math.min(currentPage * pageSize, filtered.length)}</strong> of{' '}
-            <strong className="text-slate-700">{filtered.length}</strong> records
+            Showing <strong className="text-[#252A31]">{(currentPage - 1) * pageSize + 1}</strong>–
+            <strong className="text-[#252A31]">{Math.min(currentPage * pageSize, filtered.length)}</strong> of{' '}
+            <strong className="text-[#252A31]">{filtered.length}</strong> records
           </span>
           <div className="flex items-center gap-1.5">
             <button
               type="button"
               onClick={() => setPage((p) => Math.max(1, p - 1))}
               disabled={currentPage === 1}
-              className="p-1.5 rounded-md border border-slate-200 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+              className="p-1.5 rounded-lg border border-[#E7E9ED] bg-white hover:bg-[#F7F8FA] text-[#252A31] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
               aria-label="Previous page"
             >
               <ChevronLeft className="h-3.5 w-3.5" />
             </button>
-            <span className="px-2 font-medium text-slate-700">
-              Page {currentPage} / {totalPages}
+            <span className="px-2.5 font-medium text-[#252A31]">
+              Page {currentPage} of {totalPages}
             </span>
             <button
               type="button"
               onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
               disabled={currentPage === totalPages}
-              className="p-1.5 rounded-md border border-slate-200 hover:bg-slate-100 disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+              className="p-1.5 rounded-lg border border-[#E7E9ED] bg-white hover:bg-[#F7F8FA] text-[#252A31] disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer transition-colors"
               aria-label="Next page"
             >
               <ChevronRight className="h-3.5 w-3.5" />

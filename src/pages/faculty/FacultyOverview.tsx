@@ -60,11 +60,11 @@ export const FacultyOverview: React.FC = () => {
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data.subjects} margin={{ top: 10, right: 16, left: -12, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="code" tick={{ fontSize: 12, fill: '#475569' }} />
-                  <YAxis domain={[0, 100]} unit="%" tick={{ fontSize: 12, fill: '#475569' }} />
-                  <Tooltip />
-                  <Bar dataKey="completionPercentage" name="Completed %" fill="#2563eb" radius={[4, 4, 0, 0]} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E7E9ED" />
+                  <XAxis dataKey="code" tick={{ fontSize: 12, fill: '#7B8490' }} />
+                  <YAxis domain={[0, 100]} unit="%" tick={{ fontSize: 12, fill: '#7B8490' }} />
+                  <Tooltip contentStyle={{ borderRadius: 10, borderColor: '#E7E9ED', fontSize: 12 }} />
+                  <Bar dataKey="completionPercentage" name="Completed %" fill="#16866A" radius={[5, 5, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             )}

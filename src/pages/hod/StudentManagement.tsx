@@ -126,7 +126,7 @@ export const StudentManagement: React.FC = () => {
   };
 
   const columns: ColumnDef<Student>[] = [
-    { key: 'rollNumber', label: 'Roll No', sortable: true, render: (r) => <span className="font-mono text-xs font-semibold text-[#0f2140]">{r.rollNumber}</span> },
+    { key: 'rollNumber', label: 'Roll No', sortable: true, render: (r) => <span className="font-mono text-xs font-semibold text-[#20252B]">{r.rollNumber}</span> },
     {
       key: 'name', label: 'Student', sortable: true,
       render: (r) => (
@@ -148,7 +148,7 @@ export const StudentManagement: React.FC = () => {
           <button onClick={() => setViewing(r)} className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 cursor-pointer" aria-label={`View ${r.name}`}>
             <Eye className="h-4 w-4" />
           </button>
-          <button onClick={() => openEdit(r)} className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-blue-600 cursor-pointer" aria-label={`Edit ${r.name}`}>
+          <button onClick={() => openEdit(r)} className="p-1.5 rounded-lg text-[#7B8490] hover:bg-[#E5F4EF] hover:text-[#16866A] transition-colors cursor-pointer" aria-label={`Edit ${r.name}`}>
             <Pencil className="h-4 w-4" />
           </button>
           <button onClick={() => setDeleteTarget(r)} className="p-1.5 rounded-lg text-slate-500 hover:bg-rose-50 hover:text-rose-600 cursor-pointer" aria-label={`Delete ${r.name}`}>

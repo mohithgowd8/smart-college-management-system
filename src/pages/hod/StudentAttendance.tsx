@@ -56,7 +56,7 @@ export const StudentAttendance: React.FC = () => {
 
   const columns: ColumnDef<StudentAttRecord>[] = [
     { key: 'date', label: 'Date', sortable: true, render: (r) => <span className="text-xs text-slate-600">{formatDate(r.date)}</span> },
-    { key: 'rollNumber', label: 'Roll No', sortable: true, render: (r) => <span className="font-mono text-xs font-semibold text-[#0f2140]">{r.rollNumber}</span> },
+    { key: 'rollNumber', label: 'Roll No', sortable: true, render: (r) => <span className="font-mono text-xs font-semibold text-[#20252B]">{r.rollNumber}</span> },
     { key: 'studentName', label: 'Student', sortable: true, render: (r) => <span className="font-medium text-slate-900">{r.studentName}</span> },
     { key: 'subjectCode', label: 'Subject', sortable: true, render: (r) => <Badge variant="blue">{r.subjectCode}</Badge> },
     { key: 'semester', label: 'Sem / Sec', render: (r) => <span className="text-xs text-slate-600">Sem {r.semester} · {r.section}</span> },

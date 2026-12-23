@@ -62,13 +62,13 @@ export const HodOverview: React.FC = () => {
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data.subjectPerformance} margin={{ top: 10, right: 16, left: -12, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="code" tick={{ fontSize: 12, fill: '#475569' }} />
-                  <YAxis domain={[0, 100]} tick={{ fontSize: 12, fill: '#475569' }} unit="%" />
-                  <Tooltip />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E7E9ED" />
+                  <XAxis dataKey="code" tick={{ fontSize: 12, fill: '#7B8490' }} />
+                  <YAxis domain={[0, 100]} tick={{ fontSize: 12, fill: '#7B8490' }} unit="%" />
+                  <Tooltip contentStyle={{ borderRadius: 10, borderColor: '#E7E9ED', fontSize: 12 }} />
                   <Legend wrapperStyle={{ fontSize: 12 }} />
-                  <Bar dataKey="syllabusCompletion" name="Syllabus %" fill="#0f2140" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="attendancePct" name="Attendance %" fill="#2563eb" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="syllabusCompletion" name="Syllabus %" fill="#20252B" radius={[5, 5, 0, 0]} />
+                  <Bar dataKey="attendancePct" name="Attendance %" fill="#16866A" radius={[5, 5, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             )}
@@ -83,11 +83,11 @@ export const HodOverview: React.FC = () => {
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={data.dailyStudentTrend} margin={{ top: 10, right: 16, left: -12, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="date" tick={{ fontSize: 12, fill: '#475569' }} />
-                  <YAxis domain={[0, 100]} tick={{ fontSize: 12, fill: '#475569' }} unit="%" />
-                  <Tooltip />
-                  <Line type="monotone" dataKey="percentage" name="Present %" stroke="#2563eb" strokeWidth={2.5} dot={{ r: 4 }} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E7E9ED" />
+                  <XAxis dataKey="date" tick={{ fontSize: 12, fill: '#7B8490' }} />
+                  <YAxis domain={[0, 100]} tick={{ fontSize: 12, fill: '#7B8490' }} unit="%" />
+                  <Tooltip contentStyle={{ borderRadius: 10, borderColor: '#E7E9ED', fontSize: 12 }} />
+                  <Line type="monotone" dataKey="percentage" name="Present %" stroke="#16866A" strokeWidth={2.5} dot={{ r: 4, fill: '#16866A', strokeWidth: 2, stroke: '#fff' }} activeDot={{ r: 6 }} />
                 </LineChart>
               </ResponsiveContainer>
             )}

@@ -43,21 +43,21 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           const Icon = toast.variant === 'success' ? CheckCircle2 : toast.variant === 'error' ? AlertCircle : Info;
           const colors =
             toast.variant === 'success'
-              ? 'border-emerald-200 bg-white text-emerald-800'
+              ? 'border-[#BBE2D5] bg-white text-[#16866A]'
               : toast.variant === 'error'
-                ? 'border-rose-200 bg-white text-rose-800'
-                : 'border-blue-200 bg-white text-blue-800';
+                ? 'border-[#F9CACA] bg-white text-[#DC2626]'
+                : 'border-[#E7E9ED] bg-white text-[#20252B]';
           return (
             <div
               key={toast.id}
               role="status"
-              className={`pointer-events-auto flex items-start gap-2.5 rounded-lg border px-3.5 py-3 shadow-lg ${colors}`}
+              className={`pointer-events-auto flex items-start gap-2.5 rounded-xl border px-4 py-3 shadow-[0_12px_28px_-6px_rgba(32,37,43,0.14)] ${colors}`}
             >
               <Icon className="h-4 w-4 shrink-0 mt-0.5" />
-              <p className="text-sm font-medium text-slate-800 flex-1 leading-snug">{toast.message}</p>
+              <p className="text-sm font-medium text-[#252A31] flex-1 leading-snug">{toast.message}</p>
               <button
                 onClick={() => remove(toast.id)}
-                className="text-slate-400 hover:text-slate-600 transition-colors"
+                className="text-[#9AA2AC] hover:text-[#252A31] transition-colors cursor-pointer"
                 aria-label="Dismiss notification"
               >
                 <X className="h-4 w-4" />

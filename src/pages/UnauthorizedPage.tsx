@@ -8,18 +8,18 @@ import { Button } from '../components/ui/Button';
 export const UnauthorizedPage: React.FC = () => {
   const { user } = useAuth();
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
-      <div className="max-w-md w-full bg-white rounded-2xl border border-slate-200 p-8 text-center shadow-sm">
-        <div className="h-12 w-12 rounded-full bg-rose-50 text-rose-600 flex items-center justify-center mx-auto mb-4">
+    <div className="min-h-screen bg-[#F7F8FA] flex items-center justify-center p-6">
+      <div className="max-w-md w-full bg-white rounded-2xl border border-[#E7E9ED] p-8 text-center shadow-[0_12px_36px_-16px_rgba(32,37,43,0.12)]">
+        <div className="h-12 w-12 rounded-2xl bg-[#FEECEC] text-[#DC2626] flex items-center justify-center mx-auto mb-4">
           <ShieldAlert className="h-6 w-6" />
         </div>
-        <h1 className="text-xl font-bold text-slate-900">Access Denied</h1>
-        <p className="text-sm text-slate-500 mt-2">
+        <h1 className="text-xl font-bold text-[#252A31]">Access Denied</h1>
+        <p className="text-sm text-[#7B8490] mt-2 leading-relaxed">
           Your current account does not have permission to access this portal. Role permissions are strictly enforced on the backend.
         </p>
         <div className="mt-6 flex justify-center">
           <Link to={user ? roleHomePath(user.role) : '/login'}>
-            <Button>Return to My Portal</Button>
+            <Button variant="accent">Return to My Portal</Button>
           </Link>
         </div>
       </div>

@@ -98,7 +98,7 @@ export const RegistrationsPage: React.FC = () => {
   };
 
   const appCols: ColumnDef<JobApplication>[] = [
-    { key: 'rollNumber', label: 'Roll No', sortable: true, render: (r) => <span className="font-mono text-xs font-semibold text-[#0f2140]">{r.rollNumber}</span> },
+    { key: 'rollNumber', label: 'Roll No', sortable: true, render: (r) => <span className="font-mono text-xs font-semibold text-[#20252B]">{r.rollNumber}</span> },
     {
       key: 'studentName', label: 'Student', sortable: true,
       render: (r) => <div><p className="font-medium text-slate-900">{r.studentName}</p><p className="text-xs text-slate-500">{r.departmentCode || r.departmentId} · CGPA {r.cgpa.toFixed(2)}</p></div>,
@@ -248,7 +248,7 @@ export const RegistrationsPage: React.FC = () => {
                     const already = applications.some((a) => a.studentId === s.id && a.notificationId === activeJobForEligibility?.id);
                     return (
                       <tr key={s.id} className="hover:bg-slate-50">
-                        <td className="px-4 py-2.5 font-mono text-xs font-semibold text-[#0f2140]">{s.rollNumber}</td>
+                        <td className="px-4 py-2.5 font-mono text-xs font-semibold text-[#20252B]">{s.rollNumber}</td>
                         <td className="px-4 py-2.5 font-medium text-slate-900">{s.name}</td>
                         <td className="px-4 py-2.5"><Badge variant="navy">{s.branch}</Badge></td>
                         <td className="px-4 py-2.5 font-semibold">{s.cgpa.toFixed(2)}</td>

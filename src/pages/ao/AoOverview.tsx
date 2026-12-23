@@ -19,7 +19,7 @@ import { formatCurrency } from '../../lib/format';
 import { Card, CardHeader } from '../../components/ui/Card';
 import { EmptyState, ErrorBanner, LoadingState, StatCard } from '../../components/ui/StatCard';
 
-const PIE_COLORS = ['#0f2140', '#2563eb', '#10b981', '#f59e0b', '#6366f1'];
+const PIE_COLORS = ['#20252B', '#16866A', '#4B5563', '#2BB692', '#D97706'];
 
 export const AoOverview: React.FC = () => {
   const [data, setData] = useState<AoAnalytics | null>(null);
@@ -64,13 +64,13 @@ export const AoOverview: React.FC = () => {
             ) : (
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data.deptBreakdown} margin={{ top: 10, right: 16, left: 10, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="department" tick={{ fontSize: 12, fill: '#475569' }} />
-                  <YAxis tickFormatter={(v) => `₹${Math.round(v / 1000)}k`} tick={{ fontSize: 12, fill: '#475569' }} />
-                  <Tooltip formatter={(val: number) => formatCurrency(val)} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#E7E9ED" />
+                  <XAxis dataKey="department" tick={{ fontSize: 12, fill: '#7B8490' }} />
+                  <YAxis tickFormatter={(v) => `₹${Math.round(v / 1000)}k`} tick={{ fontSize: 12, fill: '#7B8490' }} />
+                  <Tooltip formatter={(val: number) => formatCurrency(val)} contentStyle={{ borderRadius: 10, borderColor: '#E7E9ED', fontSize: 12 }} />
                   <Legend wrapperStyle={{ fontSize: 12 }} />
-                  <Bar dataKey="collected" name="Collected" fill="#10b981" radius={[4, 4, 0, 0]} />
-                  <Bar dataKey="pending" name="Pending" fill="#f43f5e" radius={[4, 4, 0, 0]} />
+                  <Bar dataKey="collected" name="Collected" fill="#16866A" radius={[5, 5, 0, 0]} />
+                  <Bar dataKey="pending" name="Pending" fill="#DC2626" radius={[5, 5, 0, 0]} />
                 </BarChart>
               </ResponsiveContainer>
             )}

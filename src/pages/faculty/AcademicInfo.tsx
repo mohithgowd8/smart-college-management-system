@@ -47,7 +47,7 @@ export const AcademicInfo: React.FC = () => {
 
   type Row = (typeof enriched)[number];
   const columns: ColumnDef<Row>[] = [
-    { key: 'rollNumber', label: 'Roll No', sortable: true, render: (r) => <span className="font-mono text-xs font-semibold text-[#0f2140]">{r.rollNumber}</span> },
+    { key: 'rollNumber', label: 'Roll No', sortable: true, render: (r) => <span className="font-mono text-xs font-semibold text-[#20252B]">{r.rollNumber}</span> },
     { key: 'name', label: 'Student', sortable: true, render: (r) => <div><p className="font-medium text-slate-900">{r.name}</p><p className="text-xs text-slate-500">{r.email}</p></div> },
     { key: 'semester', label: 'Semester', sortable: true, render: (r) => <span className="text-xs text-slate-700">Sem {r.semester} ({r.section})</span> },
     { key: 'cgpa', label: 'CGPA', sortable: true, render: (r) => <span className="font-semibold text-slate-900">{r.cgpa.toFixed(2)}</span> },

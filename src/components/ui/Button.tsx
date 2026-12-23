@@ -18,11 +18,11 @@ export const Button: React.FC<ButtonProps> = ({
   ...props
 }) => {
   const variants = {
-    primary: 'bg-[#0f2140] text-white hover:bg-[#163059] border border-transparent shadow-sm',
-    accent: 'bg-blue-600 text-white hover:bg-blue-700 border border-transparent shadow-sm',
-    secondary: 'bg-white text-slate-700 hover:bg-slate-50 border border-slate-300 shadow-xs',
-    danger: 'bg-rose-600 text-white hover:bg-rose-700 border border-transparent shadow-sm',
-    ghost: 'bg-transparent text-slate-600 hover:bg-slate-100 hover:text-slate-900 border border-transparent',
+    primary: 'bg-[#20252B] text-white hover:bg-[#2F3640] border border-transparent shadow-[0_1px_2px_rgba(32,37,43,0.12)]',
+    accent: 'bg-[#16866A] text-white hover:bg-[#126E57] border border-transparent shadow-[0_1px_2px_rgba(22,134,106,0.22)]',
+    secondary: 'bg-white text-[#252A31] hover:bg-[#F7F8FA] hover:border-[#D5D9E0] border border-[#E7E9ED] shadow-[0_1px_2px_rgba(32,37,43,0.03)]',
+    danger: 'bg-[#DC2626] text-white hover:bg-[#B91C1C] border border-transparent shadow-xs',
+    ghost: 'bg-transparent text-[#7B8490] hover:bg-[#F1F3F6] hover:text-[#252A31] border border-transparent',
   };
   const sizes = {
     sm: 'px-2.5 py-1.5 text-xs gap-1.5',
@@ -34,7 +34,7 @@ export const Button: React.FC<ButtonProps> = ({
     <button
       disabled={disabled || loading}
       className={cn(
-        'inline-flex items-center justify-center font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500/40 disabled:opacity-55 disabled:cursor-not-allowed whitespace-nowrap cursor-pointer',
+        'inline-flex items-center justify-center font-medium rounded-lg transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[#16866A]/25 focus:ring-offset-1 disabled:opacity-55 disabled:cursor-not-allowed whitespace-nowrap cursor-pointer',
         variants[variant],
         sizes[size],
         className,
