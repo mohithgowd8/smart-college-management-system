@@ -13,11 +13,11 @@ import {
   Users,
   Wallet,
 } from 'lucide-react';
-import { AuthProvider, useAuth } from './context/AuthContext';
+import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
 import { AppShell, type NavItem } from './components/layout/AppShell';
 import { ProtectedRoute } from './components/layout/ProtectedRoute';
-import { roleHomePath } from './lib/format';
+import { WelcomePage } from './pages/WelcomePage';
 import { LoginPage } from './pages/LoginPage';
 import { UnauthorizedPage } from './pages/UnauthorizedPage';
 
@@ -75,12 +75,6 @@ const PLACEMENT_NAV: NavItem[] = [
   { to: '/placement/registrations', label: 'Student Registrations', icon: UserCheck },
 ];
 
-const RootRedirect: React.FC = () => {
-  const { user, loading } = useAuth();
-  if (loading) return null;
-  return <Navigate to={user ? roleHomePath(user.role) : '/login'} replace />;
-};
-
 const PortalRoute: React.FC<{
   allowedRole: 'hod' | 'faculty' | 'ao' | 'placement';
   navItems: NavItem[];
@@ -106,7 +100,7 @@ export function App() {
       <ToastProvider>
         <AuthProvider>
           <Routes>
-            <Route path="/" element={<RootRedirect />} />
+            <Route path="/" element={<WelcomePage />} />
             <Route path="/login" element={<LoginPage />} />
             <Route path="/unauthorized" element={<UnauthorizedPage />} />
 

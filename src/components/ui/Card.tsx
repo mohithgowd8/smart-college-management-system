@@ -7,7 +7,7 @@ export const Card: React.FC<{
 }> = ({ children, className }) => (
   <div
     className={cn(
-      'bg-white border border-[#E7E9ED] rounded-xl shadow-[0_1px_3px_rgba(32,37,43,0.04)]',
+      'bg-white border border-[#E0E8E5] rounded-2xl shadow-[0_2px_10px_rgba(7,59,53,0.04)]',
       className,
     )}
   >
@@ -23,13 +23,13 @@ export const CardHeader: React.FC<{
 }> = ({ title, subtitle, actions, className }) => (
   <div
     className={cn(
-      'px-5 py-4 border-b border-[#E7E9ED] flex flex-wrap items-center justify-between gap-3',
+      'px-5 py-4 border-b border-[#E0E8E5] flex flex-wrap items-center justify-between gap-3',
       className,
     )}
   >
     <div>
-      <h3 className="text-[15px] font-semibold text-[#252A31] tracking-tight">{title}</h3>
-      {subtitle && <p className="text-xs text-[#7B8490] mt-0.5">{subtitle}</p>}
+      <h3 className="text-[15px] font-bold text-[#182522] tracking-tight">{title}</h3>
+      {subtitle && <p className="text-xs text-[#78847F] mt-0.5">{subtitle}</p>}
     </div>
     {actions && <div className="flex items-center gap-2 flex-wrap">{actions}</div>}
   </div>
@@ -40,19 +40,18 @@ export const Badge: React.FC<{
   variant?: 'navy' | 'blue' | 'green' | 'amber' | 'red' | 'slate';
   className?: string;
 }> = ({ children, variant = 'slate', className }) => {
-  // 'navy' maps to Deep Charcoal and 'blue' maps to Soft Emerald so all existing usages stay cohesive.
   const styles = {
-    navy: 'bg-[#20252B]/8 text-[#20252B] border-[#20252B]/14',
-    blue: 'bg-[#E5F4EF] text-[#16866A] border-[#CBE8DF]',
-    green: 'bg-[#E5F4EF] text-[#116A53] border-[#BBE2D5]',
-    amber: 'bg-[#FEF6E7] text-[#B45309] border-[#F8DFB1]',
-    red: 'bg-[#FEECEC] text-[#B91C1C] border-[#F9CACA]',
-    slate: 'bg-[#F3F4F6] text-[#525A65] border-[#E7E9ED]',
+    navy: 'bg-[#073B35]/10 text-[#073B35] border-[#073B35]/18',
+    blue: 'bg-[#DDF5EC] text-[#078765] border-[#BEE7D8]',
+    green: 'bg-[#DDF5EC] text-[#066B50] border-[#B6E4D3]',
+    amber: 'bg-[#FEF6E6] text-[#B45309] border-[#F8DEB0]',
+    red: 'bg-[#FDECEC] text-[#B91C1C] border-[#F9CACA]',
+    slate: 'bg-[#F2F5F4] text-[#55615C] border-[#E0E8E5]',
   };
   return (
     <span
       className={cn(
-        'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border whitespace-nowrap tracking-[0.01em]',
+        'inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-semibold border whitespace-nowrap',
         styles[variant],
         className,
       )}

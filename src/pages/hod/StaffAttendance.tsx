@@ -172,7 +172,7 @@ export const StaffAttendance: React.FC = () => {
                     const entry = draft[f.id] || { status: 'Present' as const, remarks: '' };
                     return (
                       <tr key={f.id} className="hover:bg-slate-50/70">
-                        <td className="px-5 py-3 font-mono text-xs font-semibold text-[#20252B]">{f.staffId}</td>
+                        <td className="px-5 py-3 font-mono text-xs font-semibold text-[#073B35]">{f.staffId}</td>
                         <td className="px-5 py-3">
                           <p className="font-medium text-slate-900">{f.name}</p>
                           <p className="text-xs text-slate-500">{f.designation}</p>
@@ -183,11 +183,11 @@ export const StaffAttendance: React.FC = () => {
                               const active = entry.status === s;
                               const cls = active
                                 ? s === 'Present'
-                                  ? 'bg-[#16866A] text-white border-[#16866A]'
+                                  ? 'bg-[#078765] text-white border-[#078765]'
                                   : s === 'Absent'
                                     ? 'bg-[#DC2626] text-white border-[#DC2626]'
                                     : 'bg-[#D97706] text-white border-[#D97706]'
-                                : 'bg-white text-[#525A65] border-[#E7E9ED] hover:bg-[#F7F8FA]';
+                                : 'bg-white text-[#525A65] border-[#E0E8E5] hover:bg-[#F4F7F6]';
                               return (
                                 <button
                                   key={s}
@@ -208,7 +208,7 @@ export const StaffAttendance: React.FC = () => {
                             placeholder="Optional note..."
                             value={entry.remarks}
                             onChange={(e) => setDraft((prev) => ({ ...prev, [f.id]: { ...entry, remarks: e.target.value } }))}
-                            className="w-full max-w-xs rounded-lg border border-[#E7E9ED] px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#16866A]/20 focus:border-[#16866A]"
+                            className="w-full max-w-xs rounded-lg border border-[#E0E8E5] px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#078765]/20 focus:border-[#078765]"
                           />
                         </td>
                       </tr>
@@ -238,7 +238,7 @@ export const StaffAttendance: React.FC = () => {
               <tbody className="divide-y divide-slate-100 text-sm">
                 {monthlySummary.map((r) => (
                   <tr key={r.id} className="hover:bg-slate-50">
-                    <td className="px-5 py-3 font-mono text-xs font-semibold text-[#20252B]">{r.staffId}</td>
+                    <td className="px-5 py-3 font-mono text-xs font-semibold text-[#073B35]">{r.staffId}</td>
                     <td className="px-5 py-3">
                       <p className="font-medium text-slate-900">{r.name}</p>
                       <p className="text-xs text-slate-500">{r.designation}</p>

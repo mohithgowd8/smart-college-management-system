@@ -102,7 +102,7 @@ export const SyllabusManagement: React.FC = () => {
                   </div>
                   <div className="h-2.5 rounded-full bg-slate-100 overflow-hidden">
                     <div
-                      className={`h-full rounded-full transition-all ${sub.completionPercentage >= 75 ? 'bg-[#16866A]' : sub.completionPercentage >= 50 ? 'bg-[#20252B]' : 'bg-[#D97706]'}`}
+                      className={`h-full rounded-full transition-all ${sub.completionPercentage >= 75 ? 'bg-[#078765]' : sub.completionPercentage >= 50 ? 'bg-[#073B35]' : 'bg-[#D97706]'}`}
                       style={{ width: `${sub.completionPercentage}%` }}
                     />
                   </div>

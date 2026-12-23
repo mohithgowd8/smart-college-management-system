@@ -9,7 +9,7 @@ interface BaseProps {
 }
 
 const controlBase =
-  'w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#252A31] placeholder:text-[#9AA2AC] focus:outline-none focus:ring-2 focus:ring-[#16866A]/20 focus:border-[#16866A] transition-colors';
+  'w-full rounded-lg border bg-white px-3.5 py-2.5 text-sm text-[#182522] placeholder:text-[#98A49F] focus:outline-none focus:ring-2 focus:ring-[#078765]/20 focus:border-[#078765] transition-colors';
 
 export const Input: React.FC<BaseProps & React.InputHTMLAttributes<HTMLInputElement>> = ({
   label, error, hint, required, className, id, ...props
@@ -18,7 +18,7 @@ export const Input: React.FC<BaseProps & React.InputHTMLAttributes<HTMLInputElem
   return (
     <div className="space-y-1.5">
       {label && (
-        <label htmlFor={inputId} className="block text-xs font-medium text-[#252A31]">
+        <label htmlFor={inputId} className="block text-xs font-medium text-[#182522]">
           {label} {required && <span className="text-[#DC2626]">*</span>}
         </label>
       )}
@@ -27,13 +27,13 @@ export const Input: React.FC<BaseProps & React.InputHTMLAttributes<HTMLInputElem
         required={required}
         className={cn(
           controlBase,
-          error ? 'border-[#DC2626] focus:ring-[#DC2626]/15 focus:border-[#DC2626]' : 'border-[#E7E9ED] hover:border-[#CFD4DC]',
-          'disabled:bg-[#F7F8FA] disabled:text-[#7B8490] disabled:cursor-not-allowed',
+          error ? 'border-[#DC2626] focus:ring-[#DC2626]/15 focus:border-[#DC2626]' : 'border-[#E0E8E5] hover:border-[#BFD1CA]',
+          'disabled:bg-[#F4F7F6] disabled:text-[#78847F] disabled:cursor-not-allowed',
           className,
         )}
         {...props}
       />
-      {hint && !error && <p className="text-[11px] text-[#7B8490]">{hint}</p>}
+      {hint && !error && <p className="text-[11px] text-[#78847F]">{hint}</p>}
       {error && <p className="text-[11px] text-[#DC2626] font-medium">{error}</p>}
     </div>
   );
@@ -46,7 +46,7 @@ export const Select: React.FC<BaseProps & React.SelectHTMLAttributes<HTMLSelectE
   return (
     <div className="space-y-1.5">
       {label && (
-        <label htmlFor={inputId} className="block text-xs font-medium text-[#252A31]">
+        <label htmlFor={inputId} className="block text-xs font-medium text-[#182522]">
           {label} {required && <span className="text-[#DC2626]">*</span>}
         </label>
       )}
@@ -55,15 +55,15 @@ export const Select: React.FC<BaseProps & React.SelectHTMLAttributes<HTMLSelectE
         required={required}
         className={cn(
           controlBase,
-          error ? 'border-[#DC2626]' : 'border-[#E7E9ED] hover:border-[#CFD4DC]',
-          'disabled:bg-[#F7F8FA] disabled:text-[#7B8490]',
+          error ? 'border-[#DC2626]' : 'border-[#E0E8E5] hover:border-[#BFD1CA]',
+          'disabled:bg-[#F4F7F6] disabled:text-[#78847F]',
           className,
         )}
         {...props}
       >
         {children}
       </select>
-      {hint && !error && <p className="text-[11px] text-[#7B8490]">{hint}</p>}
+      {hint && !error && <p className="text-[11px] text-[#78847F]">{hint}</p>}
       {error && <p className="text-[11px] text-[#DC2626] font-medium">{error}</p>}
     </div>
   );
@@ -76,7 +76,7 @@ export const Textarea: React.FC<BaseProps & React.TextareaHTMLAttributes<HTMLTex
   return (
     <div className="space-y-1.5">
       {label && (
-        <label htmlFor={inputId} className="block text-xs font-medium text-[#252A31]">
+        <label htmlFor={inputId} className="block text-xs font-medium text-[#182522]">
           {label} {required && <span className="text-[#DC2626]">*</span>}
         </label>
       )}
@@ -86,12 +86,12 @@ export const Textarea: React.FC<BaseProps & React.TextareaHTMLAttributes<HTMLTex
         rows={props.rows || 3}
         className={cn(
           controlBase,
-          error ? 'border-[#DC2626]' : 'border-[#E7E9ED] hover:border-[#CFD4DC]',
+          error ? 'border-[#DC2626]' : 'border-[#E0E8E5] hover:border-[#BFD1CA]',
           className,
         )}
         {...props}
       />
-      {hint && !error && <p className="text-[11px] text-[#7B8490]">{hint}</p>}
+      {hint && !error && <p className="text-[11px] text-[#78847F]">{hint}</p>}
       {error && <p className="text-[11px] text-[#DC2626] font-medium">{error}</p>}
     </div>
   );

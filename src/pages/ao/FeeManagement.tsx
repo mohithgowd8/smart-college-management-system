@@ -157,7 +157,7 @@ export const FeeManagement: React.FC = () => {
   }), [records]);
 
   const columns: ColumnDef<FeeRecord>[] = [
-    { key: 'rollNumber', label: 'Roll No', sortable: true, render: (r) => <span className="font-mono text-xs font-semibold text-[#20252B]">{r.rollNumber}</span> },
+    { key: 'rollNumber', label: 'Roll No', sortable: true, render: (r) => <span className="font-mono text-xs font-semibold text-[#073B35]">{r.rollNumber}</span> },
     {
       key: 'studentName', label: 'Student', sortable: true,
       render: (r) => (
@@ -184,7 +184,7 @@ export const FeeManagement: React.FC = () => {
           <button onClick={() => openHistory(r)} className="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900 cursor-pointer" aria-label="Payment history" title="Payment History">
             <History className="h-4 w-4" />
           </button>
-          <button onClick={() => openEdit(r)} className="p-1.5 rounded-lg text-[#7B8490] hover:bg-[#E5F4EF] hover:text-[#16866A] transition-colors cursor-pointer" aria-label="Edit fee record" title="Edit Fee Record">
+          <button onClick={() => openEdit(r)} className="p-1.5 rounded-lg text-[#78847F] hover:bg-[#DDF5EC] hover:text-[#078765] transition-colors cursor-pointer" aria-label="Edit fee record" title="Edit Fee Record">
             <Pencil className="h-4 w-4" />
           </button>
         </div>
@@ -197,14 +197,14 @@ export const FeeManagement: React.FC = () => {
 
   return (
     <div className="space-y-4">
-      <div className="rounded-xl bg-[#20252B] text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs border border-white/10 shadow-xs">
+      <div className="rounded-xl bg-[#073B35] text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 text-xs border border-white/10 shadow-xs">
         <div className="flex items-center gap-2.5">
-          <ShieldCheck className="h-4 w-4 text-[#2BB692] shrink-0" />
+          <ShieldCheck className="h-4 w-4 text-[#5FE0B5] shrink-0" />
           <span>Payments can <strong>only</strong> be credited through verified transaction records. Manual status overrides are blocked on the backend.</span>
         </div>
         <div className="flex gap-4 font-semibold">
           <span className="text-[#C5CCD6]">Billed: {formatCurrency(summary.total)}</span>
-          <span className="text-[#8CE0C7]">Paid: {formatCurrency(summary.paid)}</span>
+          <span className="text-[#A8DFCA]">Paid: {formatCurrency(summary.paid)}</span>
           <span className="text-[#FCA5A5]">Pending: {formatCurrency(summary.pending)}</span>
         </div>
       </div>
@@ -320,15 +320,15 @@ export const FeeManagement: React.FC = () => {
             <Input label="Payment Date" type="date" value={payForm.paidAt} onChange={(e) => setPayForm({ ...payForm, paidAt: e.target.value })} required />
           </div>
           <Textarea label="Verification Notes" placeholder="Bank statement or receipt confirmation notes..." value={payForm.notes} onChange={(e) => setPayForm({ ...payForm, notes: e.target.value })} rows={2} />
-          <label className="flex items-start gap-2.5 p-3.5 rounded-xl bg-[#E5F4EF] border border-[#CBE8DF] cursor-pointer">
+          <label className="flex items-start gap-2.5 p-3.5 rounded-xl bg-[#DDF5EC] border border-[#BFE8D9] cursor-pointer">
             <input
               type="checkbox"
               checked={payForm.verified}
               onChange={(e) => setPayForm({ ...payForm, verified: e.target.checked })}
-              className="mt-0.5 h-4 w-4 accent-[#16866A]"
+              className="mt-0.5 h-4 w-4 accent-[#078765]"
               required
             />
-            <span className="text-xs text-[#116A53] leading-snug">
+            <span className="text-xs text-[#073B35] leading-snug">
               I confirm this payment has been independently verified against bank/receipt records and authorize issuing an immutable receipt.
             </span>
           </label>
@@ -358,7 +358,7 @@ export const FeeManagement: React.FC = () => {
               <div key={tx.id} className="rounded-lg border border-slate-200 p-3.5 flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-mono text-xs font-bold text-[#20252B]">{tx.receiptNumber}</span>
+                    <span className="font-mono text-xs font-bold text-[#073B35]">{tx.receiptNumber}</span>
                     <Badge variant="green">Verified</Badge>
                     <Badge variant="blue">{tx.paymentMethod}</Badge>
                   </div>

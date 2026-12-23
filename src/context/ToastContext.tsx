@@ -43,10 +43,10 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           const Icon = toast.variant === 'success' ? CheckCircle2 : toast.variant === 'error' ? AlertCircle : Info;
           const colors =
             toast.variant === 'success'
-              ? 'border-[#BBE2D5] bg-white text-[#16866A]'
+              ? 'border-[#B6E4D3] bg-white text-[#078765]'
               : toast.variant === 'error'
                 ? 'border-[#F9CACA] bg-white text-[#DC2626]'
-                : 'border-[#E7E9ED] bg-white text-[#20252B]';
+                : 'border-[#E0E8E5] bg-white text-[#073B35]';
           return (
             <div
               key={toast.id}

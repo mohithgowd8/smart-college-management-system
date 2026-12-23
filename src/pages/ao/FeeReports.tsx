@@ -42,7 +42,7 @@ export const FeeReports: React.FC = () => {
   const totalPending = records.reduce((s, r) => s + r.pendingAmount, 0);
 
   const studentCols: ColumnDef<FeeRecord>[] = [
-    { key: 'rollNumber', label: 'Roll No', sortable: true, render: (r) => <span className="font-mono text-xs font-semibold text-[#20252B]">{r.rollNumber}</span> },
+    { key: 'rollNumber', label: 'Roll No', sortable: true, render: (r) => <span className="font-mono text-xs font-semibold text-[#073B35]">{r.rollNumber}</span> },
     { key: 'studentName', label: 'Student', sortable: true, render: (r) => <span className="font-medium text-slate-900">{r.studentName}</span> },
     { key: 'departmentCode', label: 'Dept', sortable: true, render: (r) => <Badge variant="navy">{r.departmentCode || r.departmentId}</Badge> },
     { key: 'academicYear', label: 'Year / Sem', render: (r) => <span className="text-xs text-slate-600">{r.academicYear} · S{r.semester}</span> },
@@ -53,7 +53,7 @@ export const FeeReports: React.FC = () => {
   ];
 
   const ledgerCols: ColumnDef<FeeTransaction>[] = [
-    { key: 'receiptNumber', label: 'Receipt #', sortable: true, render: (r) => <span className="font-mono text-xs font-semibold text-[#20252B]">{r.receiptNumber}</span> },
+    { key: 'receiptNumber', label: 'Receipt #', sortable: true, render: (r) => <span className="font-mono text-xs font-semibold text-[#073B35]">{r.receiptNumber}</span> },
     { key: 'rollNumber', label: 'Student', sortable: true, render: (r) => <div><p className="font-medium text-slate-900">{r.studentName}</p><p className="font-mono text-[11px] text-slate-500">{r.rollNumber}</p></div> },
     { key: 'amount', label: 'Amount', sortable: true, render: (r) => <span className="font-bold text-emerald-700">{formatCurrency(r.amount)}</span> },
     { key: 'paymentMethod', label: 'Method', sortable: true, render: (r) => <Badge variant="blue">{r.paymentMethod}</Badge> },

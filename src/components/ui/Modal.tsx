@@ -32,21 +32,21 @@ export const Modal: React.FC<ModalProps> = ({
   }[size];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#20252B]/55 backdrop-blur-[2px]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#073B35]/55 backdrop-blur-[2px]">
       <div
-        className={`w-full ${widthClass} bg-white rounded-2xl shadow-[0_24px_48px_-12px_rgba(32,37,43,0.22)] border border-[#E7E9ED] max-h-[90vh] flex flex-col`}
+        className={`w-full ${widthClass} bg-white rounded-2xl shadow-[0_24px_48px_-12px_rgba(32,37,43,0.22)] border border-[#E0E8E5] max-h-[90vh] flex flex-col`}
         role="dialog"
         aria-modal="true"
         aria-label={title}
       >
-        <div className="px-6 py-4 border-b border-[#E7E9ED] flex items-start justify-between gap-3 shrink-0">
+        <div className="px-6 py-4 border-b border-[#E0E8E5] flex items-start justify-between gap-3 shrink-0">
           <div>
-            <h2 className="text-base font-semibold text-[#252A31] tracking-tight">{title}</h2>
-            {subtitle && <p className="text-xs text-[#7B8490] mt-0.5">{subtitle}</p>}
+            <h2 className="text-base font-semibold text-[#182522] tracking-tight">{title}</h2>
+            {subtitle && <p className="text-xs text-[#78847F] mt-0.5">{subtitle}</p>}
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#7B8490] hover:text-[#252A31] hover:bg-[#F7F8FA] transition-colors cursor-pointer"
+            className="p-1.5 rounded-lg text-[#78847F] hover:text-[#182522] hover:bg-[#F4F7F6] transition-colors cursor-pointer"
             aria-label="Close modal"
           >
             <X className="h-4 w-4" />

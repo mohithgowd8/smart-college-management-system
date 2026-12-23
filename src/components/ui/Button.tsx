@@ -18,15 +18,15 @@ export const Button: React.FC<ButtonProps> = ({
   ...props
 }) => {
   const variants = {
-    primary: 'bg-[#20252B] text-white hover:bg-[#2F3640] border border-transparent shadow-[0_1px_2px_rgba(32,37,43,0.12)]',
-    accent: 'bg-[#16866A] text-white hover:bg-[#126E57] border border-transparent shadow-[0_1px_2px_rgba(22,134,106,0.22)]',
-    secondary: 'bg-white text-[#252A31] hover:bg-[#F7F8FA] hover:border-[#D5D9E0] border border-[#E7E9ED] shadow-[0_1px_2px_rgba(32,37,43,0.03)]',
+    primary: 'bg-[#073B35] text-white hover:bg-[#0A5249] border border-transparent shadow-[0_2px_8px_rgba(7,59,53,0.18)]',
+    accent: 'bg-[#078765] text-white hover:bg-[#066E53] border border-transparent shadow-[0_2px_8px_rgba(7,135,101,0.24)]',
+    secondary: 'bg-white text-[#182522] hover:bg-[#DDF5EC]/60 hover:border-[#BBE5D5] border border-[#E0E8E5] shadow-[0_1px_2px_rgba(7,59,53,0.03)]',
     danger: 'bg-[#DC2626] text-white hover:bg-[#B91C1C] border border-transparent shadow-xs',
-    ghost: 'bg-transparent text-[#7B8490] hover:bg-[#F1F3F6] hover:text-[#252A31] border border-transparent',
+    ghost: 'bg-transparent text-[#78847F] hover:bg-[#DDF5EC]/60 hover:text-[#073B35] border border-transparent',
   };
   const sizes = {
-    sm: 'px-2.5 py-1.5 text-xs gap-1.5',
-    md: 'px-3.5 py-2 text-sm gap-2',
+    sm: 'px-3 py-1.5 text-xs gap-1.5',
+    md: 'px-4 py-2 text-sm gap-2',
     lg: 'px-5 py-2.5 text-sm gap-2',
   };
 
@@ -34,7 +34,7 @@ export const Button: React.FC<ButtonProps> = ({
     <button
       disabled={disabled || loading}
       className={cn(
-        'inline-flex items-center justify-center font-medium rounded-lg transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[#16866A]/25 focus:ring-offset-1 disabled:opacity-55 disabled:cursor-not-allowed whitespace-nowrap cursor-pointer',
+        'inline-flex items-center justify-center font-semibold rounded-xl transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-[#078765]/25 focus:ring-offset-1 disabled:opacity-55 disabled:cursor-not-allowed whitespace-nowrap cursor-pointer',
         variants[variant],
         sizes[size],
         className,
