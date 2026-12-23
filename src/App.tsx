@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import {
   Bell,
   BookOpen,
@@ -95,9 +95,14 @@ const PortalRoute: React.FC<{
   </ProtectedRoute>
 );
 
+const Router =
+  (import.meta.env.VITE_ROUTER_MODE as string | undefined)?.toLowerCase() === 'hash'
+    ? HashRouter
+    : BrowserRouter;
+
 export function App() {
   return (
-    <BrowserRouter>
+    <Router>
       <ToastProvider>
         <AuthProvider>
           <Routes>
@@ -134,7 +139,7 @@ export function App() {
           </Routes>
         </AuthProvider>
       </ToastProvider>
-    </BrowserRouter>
+    </Router>
   );
 }
 

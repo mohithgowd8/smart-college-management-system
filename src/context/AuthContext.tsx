@@ -5,7 +5,7 @@ import type { UserProfile } from '../types/models';
 interface AuthContextValue {
   user: UserProfile | null;
   loading: boolean;
-  provider: 'api' | 'firebase';
+  provider: 'api' | 'firebase' | 'browser';
   login: (email: string, password: string) => Promise<UserProfile>;
   logout: () => Promise<void>;
   refreshUser: () => Promise<void>;

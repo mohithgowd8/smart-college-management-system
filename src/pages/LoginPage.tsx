@@ -170,7 +170,13 @@ export const LoginPage: React.FC = () => {
           </div>
           <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/10 text-[11px]">
             <Database className="h-3 w-3 text-blue-300" />
-            <span>{provider === 'firebase' ? 'Firebase Cloud Firestore' : 'Local API + SQLite'}</span>
+            <span>
+              {provider === 'firebase'
+                ? 'Firebase Cloud Firestore'
+                : provider === 'browser'
+                  ? 'GitHub Pages · Browser DB'
+                  : 'Local API + SQLite'}
+            </span>
           </div>
         </div>
       </div>
@@ -283,7 +289,7 @@ export const LoginPage: React.FC = () => {
                 <Button type="submit" size="lg" loading={submitting} className="w-full">
                   Request Reset
                 </Button>
-                {provider === 'api' && (
+                {(provider === 'api' || provider === 'browser') && (
                   <button
                     type="button"
                     onClick={() => { setMode('reset'); setError(''); }}
@@ -319,17 +325,21 @@ export const LoginPage: React.FC = () => {
               </form>
             )}
 
-            {mode === 'login' && provider === 'api' && (
+            {mode === 'login' && (provider === 'api' || provider === 'browser') && (
               <div className="mt-6 pt-5 border-t border-slate-100 text-xs text-slate-500 space-y-1.5">
-                <p className="font-semibold text-slate-700">Seeded local role accounts</p>
+                <p className="font-semibold text-slate-700">
+                  {provider === 'browser' ? 'Interactive role accounts (stored in browser)' : 'Seeded local role accounts'}
+                </p>
                 <p>Click any portal card on the left to fill its email. Default password: <code className="px-1.5 py-0.5 bg-slate-100 rounded text-slate-800 font-semibold">Campus@2026</code></p>
               </div>
             )}
           </div>
           <p className="text-center text-[11px] text-slate-400 mt-5">
-            {provider === 'api'
-              ? 'Running against Local SQLite API backend. See FIREBASE_SETUP.md to switch to Cloud Firestore.'
-              : 'Connected to Firebase Authentication & Cloud Firestore.'}
+            {provider === 'browser'
+              ? 'GitHub Pages static hosting mode: data persists in your browser (localStorage). Deploy with Node/SQLite or Firebase for shared multi-user cloud DB.'
+              : provider === 'api'
+                ? 'Running against Local SQLite API backend. See FIREBASE_SETUP.md to switch to Cloud Firestore.'
+                : 'Connected to Firebase Authentication & Cloud Firestore.'}
           </p>
         </div>
       </div>

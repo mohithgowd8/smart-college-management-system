@@ -23,6 +23,7 @@ import type {
 } from '../types/models';
 import { ACTIVE_PROVIDER } from '../lib/firebase';
 import { apiRepository } from './apiRepository';
+import { browserRepository } from './browserRepository';
 import { firebaseRepository } from './firebaseRepository';
 
 export interface LoginResult {
@@ -37,7 +38,7 @@ export interface ForgotPasswordResult {
 }
 
 export interface DataRepository {
-  provider: 'api' | 'firebase';
+  provider: 'api' | 'firebase' | 'browser';
   // Auth
   login(email: string, password: string): Promise<LoginResult>;
   logout(): Promise<void>;
@@ -136,4 +137,8 @@ export interface DataRepository {
 }
 
 export const dataService: DataRepository =
-  ACTIVE_PROVIDER === 'firebase' ? firebaseRepository : apiRepository;
+  ACTIVE_PROVIDER === 'firebase'
+    ? firebaseRepository
+    : ACTIVE_PROVIDER === 'browser'
+      ? browserRepository
+      : apiRepository;

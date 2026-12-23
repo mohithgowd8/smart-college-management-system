@@ -21,14 +21,16 @@ export const isFirebaseConfigured = Boolean(
 
 const requestedProvider = (import.meta.env.VITE_DATA_PROVIDER as string | undefined)?.toLowerCase();
 
-export const ACTIVE_PROVIDER: 'firebase' | 'api' =
-  requestedProvider === 'firebase' && isFirebaseConfigured
-    ? 'firebase'
-    : requestedProvider === 'api'
-      ? 'api'
-      : isFirebaseConfigured
-        ? 'firebase'
-        : 'api';
+export const ACTIVE_PROVIDER: 'firebase' | 'api' | 'browser' =
+  requestedProvider === 'browser'
+    ? 'browser'
+    : requestedProvider === 'firebase' && isFirebaseConfigured
+      ? 'firebase'
+      : requestedProvider === 'api'
+        ? 'api'
+        : isFirebaseConfigured
+          ? 'firebase'
+          : 'api';
 
 let appInstance: FirebaseApp | null = null;
 let authInstance: Auth | null = null;
